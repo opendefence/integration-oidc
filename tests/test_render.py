@@ -8,8 +8,8 @@ def test_committed_manifests_are_the_rendered_ones() -> None:
         assert (DIRECTORY / name).read_text() == content
 
 
-def test_cluster_access_is_reading_users() -> None:
+def test_cluster_access_is_reading_integrations() -> None:
     roles = [document for document in yaml.safe_load_all(render()["rbac.yaml"]) if document["kind"] == "ClusterRole"]
     assert [role["rules"] for role in roles] == [
-        [{"apiGroups": ["platform.opendefence.fi"], "resources": ["users"], "verbs": ["get", "list", "watch"]}]
+        [{"apiGroups": ["platform.opendefence.fi"], "resources": ["integrations"], "verbs": ["get", "list", "watch"]}]
     ]

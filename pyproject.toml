@@ -27,7 +27,7 @@ build-backend = "hatchling.build"
 
 # shortcut: the index stops at 0.2.3; use it when core publishes 0.5
 [tool.uv.sources]
-lib-opendefence-core = { git = "https://github.com/opendefence/core", branch = "dev_rebase", subdirectory = "src/lib_opendefence_core" }
+lib-opendefence-core = { git = "https://github.com/opendefence/core", branch = "feat/adrs", subdirectory = "src/lib_opendefence_core" }
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/opendefence_integration_oidc"]

@@ -43,6 +43,13 @@ def render() -> dict[str, str]:
         # The root filesystem is read-only, but cloudcoil needs a temporary directory
         volumeMounts=[{"name": "tmp", "mountPath": "/tmp"}],  # nosec B108
     )
+    # cloudcoil grants patch on the controller's resource, but the operator only reads Integrations
+    cluster_role = next(document for document in documents if document["kind"] == "ClusterRole")
+    cluster_role["rules"] = [
+        {**rule, "verbs": [verb for verb in rule["verbs"] if verb != "patch"]}
+        for rule in cluster_role["rules"]
+        if rule["verbs"] != ["patch"]
+    ]
     return {
         "rbac.yaml": _dump([document for document in documents if document is not deployment]),
         "deployment.yaml": _dump([deployment]),

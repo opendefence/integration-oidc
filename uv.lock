@@ -166,8 +166,8 @@ wheels = [
 
 [[package]]
 name = "lib-opendefence-core"
-version = "0.13.0+261205"
-source = { git = "https://github.com/opendefence/core?subdirectory=src%2Flib_opendefence_core&branch=dev_rebase#4c254b7a774051b6b266a4f31cc9b032bc7fe873" }
+version = "0.16.0+261206"
+source = { git = "https://github.com/opendefence/core?subdirectory=src%2Flib_opendefence_core&branch=feat%2Fadrs#029dfa90fb824164755528c39b1191019de8278e" }
 dependencies = [
     { name = "cloudcoil" },
     { name = "ecs-logging" },
@@ -217,7 +217,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "cloudcoil", extras = ["kubernetes", "operator"], specifier = ">=0.8.0,<1.0" },
-    { name = "lib-opendefence-core", git = "https://github.com/opendefence/core?subdirectory=src%2Flib_opendefence_core&branch=dev_rebase" },
+    { name = "lib-opendefence-core", git = "https://github.com/opendefence/core?subdirectory=src%2Flib_opendefence_core&branch=feat%2Fadrs" },
 ]
 
 [package.metadata.requires-dev]

@@ -1,23 +1,22 @@
-"""The operator: the UserBinding controller"""
+"""The operator: the Integration controller"""
 
 import logging
 
-from cloudcoil.application import Application, RBACRule
+from cloudcoil.application import Application
 from cloudcoil.controller import HealthServer
-from lib_opendefence_core.models.v1alpha1 import UserBinding
 
-from . import users
+from . import integrations
 
 NAME = "oidc-operator"
+NAMESPACE = "integration-oidc"
 HEALTH_PORT = 8080
 
 app = Application(
     NAME,
-    users.bindings,
-    namespace=users.NAMESPACE,
+    integrations.controller,
+    namespace=NAMESPACE,
     leader_election=True,
     health=HealthServer(host="0.0.0.0", port=HEALTH_PORT),  # nosec B104
-    rules=(RBACRule(UserBinding, verbs=("create", "delete")),),
 )
 
 
