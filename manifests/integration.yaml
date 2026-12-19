@@ -1,0 +1,9 @@
+# No productInfo or extraRoles: the provider stays out of the UI
+apiVersion: platform.opendefence.fi/v1alpha1
+kind: Integration
+metadata:
+  # Core puts the routes and port Services in the namespace of this name
+  name: integration-oidc
+spec:
+  displayName: OIDC
+  version: "0.1.0+261111"
